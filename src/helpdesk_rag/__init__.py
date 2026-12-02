@@ -1,7 +1,22 @@
-"""Enterprise Help-Desk Hybrid RAG & Guardrails System (v1.0.0)."""
+"""Enterprise Help-Desk Hybrid RAG & Guardrails System (v1.1.0)."""
 
 from __future__ import annotations
 
-__version__ = "1.0.0"
+from helpdesk_rag.clarifying_safety_gate import (
+    SafetyTriageReport,
+    evaluate_clarifying_safety_gate,
+)
+from helpdesk_rag.reversible_memory_guard import (
+    QuarantineRecord,
+    ReversibleMemoryGuard,
+)
 
-__all__ = ["__version__"]
+__version__ = "1.1.0"
+
+__all__ = [
+    "QuarantineRecord",
+    "ReversibleMemoryGuard",
+    "SafetyTriageReport",
+    "__version__",
+    "evaluate_clarifying_safety_gate",
+]

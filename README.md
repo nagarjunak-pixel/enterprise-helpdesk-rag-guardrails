@@ -1,9 +1,9 @@
-# Enterprise Help-Desk RAG & Guardrails System (`v1.0.0`)
+# Enterprise Help-Desk RAG & Guardrails System (`v1.1.0`)
 
-**Hybrid BM25 + Cosine + Reciprocal-Rank-Fusion (RRF) Enterprise Help-Desk Assistant with Similarity Thresholds, Code-Enforced Low-Confidence Refusal, PII/Injection Guardrails & 25-Case Automated Acceptance Suite (`CLI · FastAPI :8280 · MCP stdio · React 18 Workbench`)**
+**Hybrid BM25 + Cosine + Reciprocal-Rank-Fusion (RRF) Enterprise Help-Desk Assistant with Clarifying Safety Precondition Gates, Reversible KB Quarantine, Code-Enforced Low-Confidence Refusal & 25-Case Automated Acceptance Suite (`CLI · FastAPI :8280 · MCP stdio · React 18 Workbench`)**
 
 [![CI](https://github.com/nagarjunak-pixel/enterprise-helpdesk-rag-guardrails/actions/workflows/ci.yml/badge.svg)](https://github.com/nagarjunak-pixel/enterprise-helpdesk-rag-guardrails/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/release-v1.0.0-0284c7)](https://github.com/nagarjunak-pixel/enterprise-helpdesk-rag-guardrails/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/badge/release-v1.1.0-0284c7)](https://github.com/nagarjunak-pixel/enterprise-helpdesk-rag-guardrails/releases/tag/v1.1.0)
 [![Coverage](https://img.shields.io/badge/branch%20coverage-98.10%25-10b981)](https://github.com/nagarjunak-pixel/enterprise-helpdesk-rag-guardrails)
 [![Acceptance](https://img.shields.io/badge/acceptance%20suite-25%2F25%20(100%25)-10b981)](https://github.com/nagarjunak-pixel/enterprise-helpdesk-rag-guardrails)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-slate.svg)](LICENSE)
@@ -72,6 +72,13 @@ flowchart LR
 | Workload | Native C++20 (`-O3 -std=c++20`) | Pure-Python Reference | Speedup |
 | --- | ---: | ---: | ---: |
 | `5,000` KB chunks (`128`-dim L2 cosine + CSR Okapi BM25 + RRF rank sort + PII/injection scan) | **`0.270 ms`** | `20.660 ms` | **`76.63x`** |
+
+---
+
+## `v1.1.0` Additions: Clarifying Safety Triage & Reversible KB Quarantine
+
+1. **Clarifying Safety Gate (`helpdesk_rag.clarifying_safety_gate`, `POST /api/v1/triage-safety`):** Separates verified security/destructive hazards (`HARD_BLOCK` on credential dumps, MFA/EDR/SIEM disablement, or unscoped wipes) from authorized IT/IAM/database/network requests missing operational preconditions (`CLARIFY_PRECONDITION` requesting `target_environment`, `change_ticket_id`, or maintenance windows; `arXiv:2611.28849`).
+2. **Reversible Memory Actionability Guard (`helpdesk_rag.reversible_memory_guard`, `POST /api/v1/kb/quarantine-audit`):** Demotes stale or anomaly-flagged KB articles into `QUARANTINED` status (`0` destructive chunk deletions, `arXiv:2611.34915`) and restores them to `ACTIVE` only after verifying byte-exact `SHA-256` content integrity.
 
 ---
 

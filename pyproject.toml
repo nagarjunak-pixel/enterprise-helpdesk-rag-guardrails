@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "enterprise-helpdesk-rag-guardrails"
-version = "1.0.0"
+version = "1.1.0"
 description = "Enterprise Help-Desk Hybrid RAG & Guardrails System with C++20 BM25+Cosine+RRF Retrieval, Code-Enforced Low-Confidence Refusal, PII/Injection Filters & Automated Acceptance Suite"
 readme = "README.md"
 license = { text = "Apache-2.0" }
