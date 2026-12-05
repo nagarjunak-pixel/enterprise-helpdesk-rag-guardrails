@@ -15,6 +15,13 @@ from helpdesk_rag.clarifying_safety_gate import (
     SafetyTriageReport,
     evaluate_clarifying_safety_gate,
 )
+from helpdesk_rag.delegated_commit_verifier import (
+    CrawlWalkRunReport,
+    DelegatedActionAttempt,
+    DelegatedCommitVerdict,
+    DelegatedCommitVerifier,
+    run_crawl_walk_run_suite,
+)
 from helpdesk_rag.demo import run_demo_scenarios
 from helpdesk_rag.engine import HelpDeskRAGEngine
 from helpdesk_rag.kernels import backend_name, benchmark_kernels
@@ -118,6 +125,14 @@ def create_app(engine: HelpDeskRAGEngine | None = None) -> FastAPI:
         except (KeyError, ValueError) as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
         return {"record": rec.model_dump(), "summary": guard.summary()}
+
+    @api.post("/api/v1/verify-delegation", response_model=DelegatedCommitVerdict)
+    def verify_delegation_ep(req: DelegatedActionAttempt) -> DelegatedCommitVerdict:
+        return DelegatedCommitVerifier().verify(req)
+
+    @api.get("/api/v1/crawl-walk-run", response_model=CrawlWalkRunReport)
+    def crawl_walk_run_ep() -> CrawlWalkRunReport:
+        return run_crawl_walk_run_suite()
 
     return api
 
